@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+    moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  userId Int @unique
+  firstName String
+  lastName String
+  userName String @unique()
+  email String @unique()
+  isDisabled Boolean @default(false)
+  DOB DateTime
+  avaterUrl String?
+  lastSeen DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  friends Friend[]
+}
+model Friend {
+id Int @id @default(autoincrement())
+user User @relation( fields: [userId], references: [id])
+userId Int
+friendId Int 
+createdAt DateTime @default(now())
+updatedAt DateTime @updatedAt
+}

@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
+
+# Environment Variables (Critical)
+.env
+.env.production
+.env.development
+.env.local
+.env.*
+
+# Build Outputs
+dist/
+build/
+coverage/
+
+# IDE & System
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sensitive Data
+keys/
+*.pem
+*.key
+*.pub
+
+# Docker
+postgres_data/ 
